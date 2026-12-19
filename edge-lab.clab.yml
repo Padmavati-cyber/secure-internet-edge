@@ -1,0 +1,28 @@
+
+name: edge-lab
+
+topology:
+  kinds:
+    frr:
+      image: quay.io/frrouting/frr:containerlab-10.7.1
+      daemons:
+        - bgpd
+
+  nodes:
+    edge-a:
+      kind: frr
+    edge-b:
+      kind: frr
+    isp-a:
+      kind: frr
+    isp-b:
+      kind: frr
+    attacker:
+      kind: frr
+
+  links:
+    - endpoints: ["edge-a:eth1", "isp-a:eth1"]
+    - endpoints: ["edge-b:eth1", "isp-b:eth1"]
+    - endpoints: ["isp-a:eth2", "isp-b:eth2"]
+    - endpoints: ["attacker:eth1", "isp-b:eth3"]
+    - endpoints: ["edge-a:eth2", "edge-b:eth2"]
